@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+  --bg-color: #ffffff;
+  --panel-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --accent-color: #1a73e8; 
+  --text-main: #202124;
+  --text-dim: #5f6368;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --label-bg: rgba(255, 255, 255, 0.85);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  touch-action: manipulation; /* Optimizes for mobile scrolling/zooming */
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let clicks pass through to 3D controls */
+  position: relative;
+  z-index: 100;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  outline: none;
+  z-index: -2; 
+}
+
+/* UI Overlays */
+.overlay {
+  position: fixed;
+  pointer-events: none; /* Pass-through */
+}
+
+.top-left {
+  top: 20px;
+  left: 20px;
+  max-width: 450px;
+}
+
+.bottom-right {
+  bottom: 30px;
+  right: 30px;
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  pointer-events: auto; /* Active for UI */
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--accent-color);
+}
+
+.step-description {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.formula {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 600;
+  background: #f1f3f4;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: #c5221f;
+}
+
+/* Navigation Button - ENLARGED FOR TOUCH */
+.btn-next {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 18px 36px; /* Larger tap target */
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem; /* Slightly larger text */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 15px rgba(26, 115, 232, 0.35);
+  pointer-events: auto !important;
+}
+
+.btn-next:active {
+  transform: scale(0.95);
+}
+
+.btn-next:disabled {
+  background: #dadce0;
+  color: #70757a;
+  box-shadow: none;
+}
+
+.interaction-hint {
+  margin-top: 15px; 
+  font-size: 0.8rem; 
+  color: #888;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* --- Atom Labels (CSS2D) --- */
+.atom-label {
+  pointer-events: none;
+  background: var(--label-bg);
+  border: 1px solid var(--accent-color);
+  color: var(--text-main);
+  padding: 4px 10px; /* Larger labels */
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  user-select: none;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

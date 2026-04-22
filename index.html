@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D Redox Masterclass | CuO + H₂</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="overlay top-left">
+            <div class="glass-panel fade-in">
+                <h1>Redox Masterclass</h1>
+                <div id="step-info">
+                   <p class="step-description">Behold the reduction of Copper(II) Oxide. We have a black solid CuO lattice and Hydrogen gas.</p>
+                   <div class="formula-container"><span class="formula">CuO + H₂ → Cu + H₂O</span></div>
+                </div>
+                <div class="interaction-hint">
+                    <span>👆 <b>Drag</b> to rotate &nbsp; 🤏 <b>Pinch</b> to zoom</span>
+                    <span style="font-size: 0.7rem; opacity: 0.7;">(Desktop: Mouse Click & Scroll)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay bottom-right">
+            <button id="next-btn" class="btn-next">
+                <span>Next Step</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
